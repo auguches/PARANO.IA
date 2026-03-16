@@ -100,4 +100,17 @@ export const api = {
   spotifyTopTracks: () => request('/music/spotify/top-tracks'),
   youtubeSearch: (q) => request(`/music/youtube/search?q=${encodeURIComponent(q)}`),
   youtubeWorkoutMusic: () => request('/music/youtube/workout-music'),
+
+  // Mind
+  generateMindSession: (body) => request('/mind/generate-session', { method: 'POST', body }),
+  mindSessions: () => request('/mind/sessions'),
+  logMood: (body) => request('/mind/mood', { method: 'POST', body }),
+  moodHistory: () => request('/mind/mood'),
+  mindVoices: () => request('/mind/voices'),
+
+  // Quests
+  getQuests: () => request('/quests'),
+  questStats: () => request('/quests/stats'),
+  completeQuest: (id, body) => request(`/quests/${id}/complete`, { method: 'POST', body }),
+  generateMysteryQuest: () => request('/quests/generate-mystery', { method: 'POST' }),
 };

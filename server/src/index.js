@@ -10,6 +10,8 @@ import workoutsRoutes from './routes/workouts.js';
 import profileRoutes from './routes/profile.js';
 import uploadRoutes from './routes/upload.js';
 import musicRoutes from './routes/music.js';
+import mindRoutes from './routes/mind.js';
+import questsRoutes from './routes/quests.js';
 
 dotenv.config();
 
@@ -35,6 +37,8 @@ app.use('/api/workouts', workoutsRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/music', musicRoutes);
+app.use('/api/mind', mindRoutes);
+app.use('/api/quests', questsRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

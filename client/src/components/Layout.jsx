@@ -1,13 +1,13 @@
 import { Outlet, NavLink, useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Home, MessageCircle, UtensilsCrossed, Dumbbell, Music, User } from 'lucide-react';
+import { Home, MessageCircle, Brain, Dumbbell, Map, User } from 'lucide-react';
 
 const navItems = [
   { path: '/dashboard', icon: Home, label: 'Inicio' },
-  { path: '/meals', icon: UtensilsCrossed, label: 'Comidas' },
   { path: '/chat', icon: MessageCircle, label: 'Coach' },
+  { path: '/mind', icon: Brain, label: 'Mente' },
   { path: '/workouts', icon: Dumbbell, label: 'Gym' },
-  { path: '/music', icon: Music, label: 'Música' },
+  { path: '/quests', icon: Map, label: 'Misiones' },
 ];
 
 export default function Layout() {

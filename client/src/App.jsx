@@ -11,6 +11,8 @@ import Meals from './pages/Meals';
 import Workouts from './pages/Workouts';
 import Profile from './pages/Profile';
 import Music from './pages/Music';
+import Mind from './pages/Mind';
+import Quests from './pages/Quests';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
@@ -53,6 +55,8 @@ export default function App() {
         <Route path="/meals" element={<Meals />} />
         <Route path="/workouts" element={<Workouts />} />
         <Route path="/music" element={<Music />} />
+        <Route path="/mind" element={<Mind />} />
+        <Route path="/quests" element={<Quests />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" />} />
