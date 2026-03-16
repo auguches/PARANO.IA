@@ -33,9 +33,9 @@ export default function Landing() {
           transition={{ duration: 0.6 }}
           className="relative text-center"
         >
-          <div className="text-6xl mb-6 animate-float">🧠⚡</div>
+          <div className="text-6xl mb-6 animate-float">💪🔥</div>
           <h1 className="text-5xl font-black mb-3">
-            <span className="gradient-text">PARANO.IA</span>
+            <span className="gradient-text">Jelti</span>
           </h1>
           <p className="text-xl text-gray-300 mb-2 font-light">
             Tu coach de salud con IA
@@ -82,7 +82,7 @@ export default function Landing() {
 
       {/* Footer */}
       <div className="text-center py-8 text-gray-600 text-xs">
-        <p>Hecho con 🧠 y mucha paranoia saludable</p>
+        <p>Hecho con 💪 y mucho Jelti</p>
       </div>
     </div>
   );

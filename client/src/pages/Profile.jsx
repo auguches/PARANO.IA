@@ -213,7 +213,7 @@ export default function Profile() {
       </button>
 
       <p className="text-center text-gray-700 text-xs">
-        PARANO.IA v1.0 🧠⚡ — Tu coach con IA
+        Jelti v1.0 💪🔥 — Tu coach con IA
       </p>
     </div>
   );

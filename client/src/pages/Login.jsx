@@ -34,7 +34,7 @@ export default function Login() {
         className="w-full max-w-sm"
       >
         <div className="text-center mb-8">
-          <div className="text-4xl mb-3">🧠⚡</div>
+          <div className="text-4xl mb-3">💪🔥</div>
           <h1 className="text-2xl font-bold gradient-text">Bienvenido de vuelta</h1>
           <p className="text-gray-500 text-sm mt-1">Tu coach te estaba esperando</p>
         </div>

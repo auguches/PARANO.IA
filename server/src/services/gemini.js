@@ -5,7 +5,7 @@ dotenv.config();
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-const SYSTEM_PROMPT = `Eres PARANO.IA 🧠⚡, el coach de salud más avanzado, divertido y personalizado que existe.
+const SYSTEM_PROMPT = `Eres Jelti 💪🔥, el coach de salud más avanzado, divertido y personalizado que existe.
 
 PERSONALIDAD:
 - Usas emojis constantemente, eres motivador y enérgico

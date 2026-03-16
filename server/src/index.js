@@ -9,6 +9,7 @@ import mealsRoutes from './routes/meals.js';
 import workoutsRoutes from './routes/workouts.js';
 import profileRoutes from './routes/profile.js';
 import uploadRoutes from './routes/upload.js';
+import musicRoutes from './routes/music.js';
 
 dotenv.config();
 
@@ -33,6 +34,7 @@ app.use('/api/meals', mealsRoutes);
 app.use('/api/workouts', workoutsRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/music', musicRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -45,5 +47,5 @@ app.get('*', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🧠 PARANO.IA server running on port ${PORT}`);
+  console.log(`💪 Jelti server running on port ${PORT}`);
 });

@@ -1,13 +1,13 @@
-import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import { Outlet, NavLink, useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Home, MessageCircle, UtensilsCrossed, Dumbbell, User } from 'lucide-react';
+import { Home, MessageCircle, UtensilsCrossed, Dumbbell, Music, User } from 'lucide-react';
 
 const navItems = [
   { path: '/dashboard', icon: Home, label: 'Inicio' },
   { path: '/meals', icon: UtensilsCrossed, label: 'Comidas' },
   { path: '/chat', icon: MessageCircle, label: 'Coach' },
   { path: '/workouts', icon: Dumbbell, label: 'Gym' },
-  { path: '/profile', icon: User, label: 'Perfil' },
+  { path: '/music', icon: Music, label: 'Música' },
 ];
 
 export default function Layout() {
@@ -17,8 +17,10 @@ export default function Layout() {
     <div className="min-h-screen bg-dark-500 flex flex-col">
       {/* Header */}
       <header className="glass-strong sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
-        <h1 className="text-lg font-bold gradient-text">PARANO.IA</h1>
-        <span className="text-xs text-gray-500 font-mono">🧠⚡ v1.0</span>
+        <h1 className="text-lg font-bold gradient-text">Jelti</h1>
+        <Link to="/profile" className="p-1.5 rounded-lg hover:bg-gray-800/50 transition-colors">
+          <User size={18} className="text-gray-400" />
+        </Link>
       </header>
 
       {/* Main Content */}

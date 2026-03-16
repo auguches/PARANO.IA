@@ -1,7 +1,7 @@
 {
-  "name": "paranoia-health-coach",
+  "name": "jelti-health-coach",
   "version": "1.0.0",
-  "description": "PARANO.IA - AI Health Coach powered by Gemini",
+  "description": "Jelti - AI Health Coach powered by Gemini",
   "private": true,
   "scripts": {
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",

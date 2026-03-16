@@ -13,7 +13,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   async function checkAuth() {
-    const session = localStorage.getItem('paranoia_session');
+    const session = localStorage.getItem('jelti_session');
     if (!session) {
       setLoading(false);
       return;
@@ -24,7 +24,7 @@ export function AuthProvider({ children }) {
       setUser(data.user);
       setProfile(data.profile);
     } catch {
-      localStorage.removeItem('paranoia_session');
+      localStorage.removeItem('jelti_session');
     } finally {
       setLoading(false);
     }
@@ -32,7 +32,7 @@ export function AuthProvider({ children }) {
 
   async function login(email, password) {
     const data = await api.login({ email, password });
-    localStorage.setItem('paranoia_session', JSON.stringify(data.session));
+    localStorage.setItem('jelti_session', JSON.stringify(data.session));
     setUser(data.user);
     await checkAuth();
     return data;
@@ -40,7 +40,7 @@ export function AuthProvider({ children }) {
 
   async function signup(email, password, name) {
     const data = await api.signup({ email, password, name });
-    localStorage.setItem('paranoia_session', JSON.stringify(data.session));
+    localStorage.setItem('jelti_session', JSON.stringify(data.session));
     setUser(data.user);
     await checkAuth();
     return data;
@@ -50,7 +50,7 @@ export function AuthProvider({ children }) {
     try {
       await api.logout();
     } catch { /* ok */ }
-    localStorage.removeItem('paranoia_session');
+    localStorage.removeItem('jelti_session');
     setUser(null);
     setProfile(null);
   }

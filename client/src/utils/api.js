@@ -1,7 +1,7 @@
 const API_BASE = '/api';
 
 function getToken() {
-  const session = localStorage.getItem('paranoia_session');
+  const session = localStorage.getItem('jelti_session');
   if (!session) return null;
   try {
     return JSON.parse(session).access_token;
@@ -84,4 +84,20 @@ export const api = {
     form.append('photo', file);
     return request('/upload/workout', { method: 'POST', body: form });
   },
+
+  // Music
+  musicStatus: () => request('/music/status'),
+  spotifyAuth: () => request('/music/spotify/auth'),
+  youtubeAuth: () => request('/music/youtube/auth'),
+  disconnectMusic: (provider) => request(`/music/disconnect/${provider}`, { method: 'DELETE' }),
+  spotifyNowPlaying: () => request('/music/spotify/now-playing'),
+  spotifySearch: (q) => request(`/music/spotify/search?q=${encodeURIComponent(q)}`),
+  spotifyPlay: (body) => request('/music/spotify/play', { method: 'POST', body }),
+  spotifyPause: () => request('/music/spotify/pause', { method: 'POST' }),
+  spotifyNext: () => request('/music/spotify/next', { method: 'POST' }),
+  spotifyPrevious: () => request('/music/spotify/previous', { method: 'POST' }),
+  spotifyWorkoutPlaylists: () => request('/music/spotify/workout-playlists'),
+  spotifyTopTracks: () => request('/music/spotify/top-tracks'),
+  youtubeSearch: (q) => request(`/music/youtube/search?q=${encodeURIComponent(q)}`),
+  youtubeWorkoutMusic: () => request('/music/youtube/workout-music'),
 };

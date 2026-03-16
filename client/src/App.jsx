@@ -10,6 +10,7 @@ import Chat from './pages/Chat';
 import Meals from './pages/Meals';
 import Workouts from './pages/Workouts';
 import Profile from './pages/Profile';
+import Music from './pages/Music';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
@@ -30,8 +31,8 @@ function LoadingScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-dark-500">
       <div className="text-center">
-        <div className="text-5xl mb-4 animate-float">🧠⚡</div>
-        <p className="text-neon-purple animate-pulse">Cargando PARANO.IA...</p>
+        <div className="text-5xl mb-4 animate-float">💪🔥</div>
+        <p className="text-neon-purple animate-pulse">Cargando Jelti...</p>
       </div>
     </div>
   );
@@ -51,6 +52,7 @@ export default function App() {
         <Route path="/chat" element={<Chat />} />
         <Route path="/meals" element={<Meals />} />
         <Route path="/workouts" element={<Workouts />} />
+        <Route path="/music" element={<Music />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" />} />

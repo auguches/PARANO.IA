@@ -119,7 +119,7 @@ export default function Chat() {
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
         {messages.length === 0 && (
           <div className="text-center py-12">
-            <div className="text-5xl mb-4 animate-float">🧠⚡</div>
+            <div className="text-5xl mb-4 animate-float">💪🔥</div>
             <h2 className="text-xl font-bold gradient-text mb-2">¡Hola! Soy tu coach</h2>
             <p className="text-gray-500 text-sm">Pregúntame lo que quieras sobre tu salud</p>
           </div>
@@ -163,7 +163,7 @@ export default function Chat() {
               {msg.role === 'assistant' && (
                 <div className="flex items-center gap-1.5 mb-1">
                   <Sparkles size={12} className="text-neon-purple" />
-                  <span className="text-[10px] font-bold text-neon-purple">PARANO.IA</span>
+                  <span className="text-[10px] font-bold text-neon-purple">Jelti</span>
                 </div>
               )}
               <div className="text-sm whitespace-pre-wrap leading-relaxed">
@@ -183,7 +183,7 @@ export default function Chat() {
             <div className="glass rounded-2xl px-4 py-3">
               <div className="flex items-center gap-1.5 mb-1">
                 <Sparkles size={12} className="text-neon-purple" />
-                <span className="text-[10px] font-bold text-neon-purple">PARANO.IA</span>
+                <span className="text-[10px] font-bold text-neon-purple">Jelti</span>
               </div>
               <div className="flex gap-1.5">
                 <span className="w-2 h-2 bg-neon-purple rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />

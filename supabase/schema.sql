@@ -1,4 +1,4 @@
--- PARANO.IA Database Schema
+-- Jelti Database Schema
 -- Run this in your Supabase SQL Editor
 
 -- Profiles table
@@ -66,16 +66,31 @@ CREATE TABLE IF NOT EXISTS workouts (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- Music connections (Spotify, YouTube Music)
+CREATE TABLE IF NOT EXISTS music_connections (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES profiles(id) ON DELETE CASCADE NOT NULL,
+  provider TEXT NOT NULL CHECK (provider IN ('spotify', 'youtube')),
+  access_token TEXT NOT NULL,
+  refresh_token TEXT,
+  expires_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(user_id, provider)
+);
+
 -- Indexes for performance
 CREATE INDEX IF NOT EXISTS idx_chat_messages_user ON chat_messages(user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_meals_user ON meals(user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_workouts_user ON workouts(user_id, created_at);
+
+CREATE INDEX IF NOT EXISTS idx_music_connections_user ON music_connections(user_id, provider);
 
 -- Row Level Security
 ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE chat_messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE meals ENABLE ROW LEVEL SECURITY;
 ALTER TABLE workouts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE music_connections ENABLE ROW LEVEL SECURITY;
 
 -- Policies (users can only access their own data)
 CREATE POLICY "Users read own profile" ON profiles FOR SELECT USING (auth.uid() = id);
@@ -93,6 +108,11 @@ CREATE POLICY "Users delete own meals" ON meals FOR DELETE USING (auth.uid() = u
 CREATE POLICY "Users read own workouts" ON workouts FOR SELECT USING (auth.uid() = user_id);
 CREATE POLICY "Users insert own workouts" ON workouts FOR INSERT WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "Users delete own workouts" ON workouts FOR DELETE USING (auth.uid() = user_id);
+
+CREATE POLICY "Users read own music" ON music_connections FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY "Users insert own music" ON music_connections FOR INSERT WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "Users update own music" ON music_connections FOR UPDATE USING (auth.uid() = user_id);
+CREATE POLICY "Users delete own music" ON music_connections FOR DELETE USING (auth.uid() = user_id);
 
 -- Storage bucket for photos
 -- Run this in SQL Editor or create via Supabase dashboard:

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Flame, Dumbbell, Target, TrendingUp, MessageCircle, Camera, Zap } from 'lucide-react';
+import { Flame, Dumbbell, Target, TrendingUp, MessageCircle, Camera, Zap, Music } from 'lucide-react';
 import { api } from '../utils/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -99,7 +99,7 @@ export default function Dashboard() {
             </div>
             <div className="flex-1">
               <div className="font-semibold">Hablar con tu coach</div>
-              <div className="text-xs text-gray-500">Pregúntame lo que quieras 🧠</div>
+              <div className="text-xs text-gray-500">Pregúntame lo que quieras 💪</div>
             </div>
           </motion.div>
         </Link>
@@ -130,6 +130,21 @@ export default function Dashboard() {
             <div className="flex-1">
               <div className="font-semibold">Plan de hoy</div>
               <div className="text-xs text-gray-500">Nuevo plan único cada día 💪</div>
+            </div>
+          </motion.div>
+        </Link>
+
+        <Link to="/music" className="block">
+          <motion.div
+            whileTap={{ scale: 0.98 }}
+            className="glass rounded-2xl p-4 flex items-center gap-4"
+          >
+            <div className="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center">
+              <Music size={22} className="text-neon-pink" />
+            </div>
+            <div className="flex-1">
+              <div className="font-semibold">Música</div>
+              <div className="text-xs text-gray-500">Spotify & YT Music para entrenar 🎵</div>
             </div>
           </motion.div>
         </Link>
